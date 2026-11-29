@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { and, desc, eq, count } from "drizzle-orm";
 import { randomUUID } from "node:crypto";
-import { db } from "@/db";
+import { getDb } from "@/db";
 import { experiments } from "@/db/schema";
 import { validSnapshot } from "@/lib/lab";
 
@@ -42,6 +42,7 @@ export async function GET(req: NextRequest) {
       ? json({ error: "This experiment is not in your library." }, 404)
       : json([]);
   try {
+    const db = getDb();
     const result = await db
       .select(columns)
       .from(experiments)
@@ -82,6 +83,7 @@ export async function POST(req: NextRequest) {
     )
       return json({ error: "Provide a name and a valid experiment." }, 400);
     const key = owner(req) || randomUUID();
+    const db = getDb();
     const [total] = await db
       .select({ n: count() })
       .from(experiments)
@@ -127,6 +129,7 @@ export async function DELETE(req: NextRequest) {
   if (!key || !id || !uuid.test(id))
     return json({ error: "Experiment not found." }, 404);
   try {
+    const db = getDb();
     const rows = await db
       .delete(experiments)
       .where(and(eq(experiments.owner, key), eq(experiments.id, id)))

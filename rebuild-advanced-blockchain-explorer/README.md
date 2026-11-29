@@ -13,9 +13,11 @@ An interactive, fullstack learning studio for real language-model probabilities 
 
 ## Run
 
-Use Node.js 22 or newer and a PostgreSQL database. Set `DATABASE_URL` in `.env` and configure Drizzle for that database. The sandbox includes its own database and managed production runtime. `.npmrc` skips the unnecessary ONNX CUDA download; this app uses the CPU execution provider.
+Use Node.js 22 or newer. PostgreSQL is needed for saved experiments and the health endpoint; set `DATABASE_URL` in `.env` for local use. The app deliberately initializes its database connection on the first API request, so a database URL is not required during `next build`. `.npmrc` skips the unnecessary ONNX CUDA download; this app uses the CPU execution provider.
 
-1. Install dependencies with `npm install`.
+For Vercel, set the project **Root Directory** to `rebuild-advanced-blockchain-explorer` (the directory containing this `package.json`). Leave the framework/build detection as Next.js / `npm run build`. Add `DATABASE_URL` to the Preview and Production environments to enable saved experiments after deployment.
+
+1. Install dependencies with `npm ci`.
 2. Apply the schema using `npx drizzle-kit push`.
 3. Run `npm run dev`, or use the platform's managed production build.
 
